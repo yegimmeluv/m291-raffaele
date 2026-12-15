@@ -291,10 +291,20 @@ main { min-width: 0; }
   padding: 12px 20px 12px 48px;
   border: 2px solid transparent;
   border-radius: 999px;
-  background: var(--blanc) url("icones/loupe.svg") no-repeat 18px center;
+  background: var(--blanc);
   color: var(--texte);
   font-size: 16px;
   box-shadow: var(--ombre-douce);
+}
+.champ-recherche { position: relative; }
+.icone-loupe {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 .recherche input::placeholder { color: #6e6e6e; }
 .recherche input:focus { outline: none; border-color: var(--orange); }
