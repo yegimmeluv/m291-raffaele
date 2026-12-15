@@ -1,6 +1,6 @@
 const labels=['Végétarien','Vegan','Halal','Sans lactose','Sans gluten','Protéiné'];
 let toutesLesRecettes=[]; // chargées depuis data.json par fetch()
-let index=0, filterTags=new Set(),budget=5,maxTime=45,liked=JSON.parse(localStorage.getItem('swipeat-site5-liked')||'[]'),mine=JSON.parse(localStorage.getItem('swipeat-site5-mine')||'null')||[{name:'Pancakes du dimanche',emoji:'🥞',price:1.2,time:15,smashes:14,tags:['Végétarien']},{name:'Pesto petits pois',emoji:'🫛',price:1.6,time:12,smashes:8,tags:['Vegan']}],activeTab='mine',imageData='';
+let index=0, filterTags=new Set(),budget=5,maxTime=45,liked=JSON.parse(localStorage.getItem('swipeat-site5-liked')||'[]'),mine=JSON.parse(localStorage.getItem('swipeat-site5-mine')||'[]'),activeTab='mine',imageData='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
 // Semaine 12 · recherche : enlève les accents et met en minuscules (« pates » trouve « Pâtes »).
@@ -26,26 +26,12 @@ function proteger(texte){
   return String(texte??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-// Les deux recettes d'exemple de « Mes créations » n'avaient pas d'étapes : on les complète ici.
-const DETAILS_EXEMPLES={
-  "Pancakes du dimanche":{
-    difficulty:"Facile",protein:9,
-    ingredients:["150 g de farine","1 œuf","20 cl de lait","1 c. à soupe de sucre","1 sachet de levure chimique","Une noisette de beurre"],
-    steps:"Mélange la farine, le sucre et la levure dans un saladier.\nAjoute l’œuf puis le lait petit à petit, en fouettant pour éviter les grumeaux.\nLaisse reposer la pâte 5 minutes.\nFais chauffer une poêle avec un peu de beurre à feu moyen.\nVerse une petite louche de pâte et cuis 2 minutes, jusqu’à ce que des bulles apparaissent.\nRetourne le pancake et cuis encore 1 minute de l’autre côté."
-  },
-  "Pesto petits pois":{
-    difficulty:"Très facile",protein:15,
-    ingredients:["150 g de pâtes","150 g de petits pois surgelés","1 gousse d’ail","Un peu de parmesan","3 c. à soupe d’huile d’olive","Le jus d’1/2 citron"],
-    steps:"Fais cuire les pâtes dans une grande casserole d’eau salée.\n4 minutes avant la fin, ajoute les petits pois dans la même casserole.\nRécupère les petits pois avec une louche et un peu d’eau de cuisson.\nMixe-les avec l’ail, le parmesan, l’huile et le citron.\nMélange ce pesto avec les pâtes égouttées et sers tout de suite."
-  }
-};
-
 // Complète une recette avec ce qui manque (ingrédients, étapes…).
 function recetteComplete(r){
   const originale=toutesLesRecettes.find(x=>x.name===r.name)||{};
-  return {...DETAILS_EXEMPLES[r.name],...originale,...r,
-    ingredients:(r.ingredients&&r.ingredients.length?r.ingredients:originale.ingredients||DETAILS_EXEMPLES[r.name]?.ingredients||[]),
-    steps:r.steps||originale.steps||DETAILS_EXEMPLES[r.name]?.steps||""};
+  return {...originale,...r,
+    ingredients:(r.ingredients&&r.ingredients.length?r.ingredients:originale.ingredients||[]),
+    steps:r.steps||originale.steps||""};
 }
 
 // Découpe les étapes : une par ligne, sinon une par phrase.
@@ -343,6 +329,7 @@ fetch("data.json")
     }
     // État 2 — Succès : on affiche la carte à swiper
     toutesLesRecettes=donnees;
+    document.getElementById("nbPetitBudget").textContent=donnees.filter(r=>r.price<3).length;
     etat.hidden=true;
     zoneSwipe.hidden=false;
     boutonsMobile.hidden=false;
