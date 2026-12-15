@@ -84,8 +84,14 @@ J'ai utilisé Claude (Anthropic) pour m'aider à coder. ✏️ *La ligne « Ce q
 **Entrée 4 · La fiche détaillée**
 - *Prompt :* « quand on va dans "mes recettes" on puisse avoir le détail de la recette quand on clique dessus (pétrir la pâte, cuire à 180° pendant 5min) ».
 - *Ce que l'IA a proposé :* une fiche avec ingrédients à cocher et étapes numérotées, ouverte au clic sur la carte.
-- *Ce que j'ai corrigé à la main :* ✏️
+- *Ce que j'ai corrigé à la main :* j'ai rajouté les fiches des cartes (le détail de chaque recette).
 - *Où le voir dans le code :* `js/app.js`, fonctions `ouvrirDetail()` et `decouperEtapes()`.
+
+**Entrée 5 · La navigation sur téléphone**
+- *Prompt :* « Pour la version mobile fais disparaître le menu burger et mets en bas le partager en créer, et au milieu ».
+- *Ce que l'IA a proposé :* cacher le menu burger sous 768 px et mettre une barre en bas : Découvrir · Créer (gros bouton orange au centre) · Mes recettes, avec un lien « Signaler » en bas de page.
+- *Ce que j'ai corrigé à la main :* j'ai changé le menu burger pour le téléphone.
+- *Où le voir dans le code :* `index.html`, la barre `bottom-nav` ; `style.css`, bloc « Mobile (moins de 768 px) : pas de menu burger ».
 
 ## État du projet
 
